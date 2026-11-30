@@ -31,11 +31,11 @@ export const AboutArchitectScreen: React.FC<AboutArchitectScreenProps> = ({
       {/* Hero Portrait Card */}
       <div className="px-2">
         <div className="bg-white rounded-3xl overflow-hidden border border-[#ECE4D8] shadow-sm">
-          <div className="h-56 w-full overflow-hidden bg-stone-200">
+          <div className="w-full aspect-square max-h-[360px] overflow-hidden bg-stone-100">
             <img
               src={ARCHITECT.portrait}
               alt={ARCHITECT.name}
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-center"
             />
           </div>
           <div className="p-4">

@@ -16,15 +16,16 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   return (
     <div className="flex-1 pb-24 space-y-5">
       {/* Top Header */}
-      <div className="px-2 pt-3.5 flex items-center justify-between">
-        <span className="text-[10px] font-bold tracking-widest uppercase text-stone-400">
-          Studio Profile
-        </span>
+      <div className="px-2 pt-3 pb-2.5 flex items-center justify-between border-b border-[#E8DFD3]">
+        <h1 className="font-serif text-lg font-bold text-[#24211E] tracking-tight">
+          Profile
+        </h1>
         <button
           onClick={onFullBio}
-          className="text-xs text-[#C2671A] font-semibold hover:underline"
+          className="px-3 py-1 rounded-full bg-white hover:bg-[#F5EFE6] text-xs font-semibold text-[#C2671A] border border-[#ECE4D8] shadow-2xs transition-all flex items-center gap-1 active:scale-95"
         >
-          Full Bio
+          <span>Full Bio</span>
+          <ChevronRight className="w-3.5 h-3.5 text-[#C2671A]" />
         </button>
       </div>
 
@@ -35,7 +36,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <img
               src={ARCHITECT.portrait}
               alt={ARCHITECT.name}
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-center"
             />
           </div>
           <div>
