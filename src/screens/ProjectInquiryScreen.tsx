@@ -1,6 +1,15 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Paperclip, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Paperclip } from 'lucide-react';
 import { InquiryFormData } from '../types';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select';
 
 interface ProjectInquiryScreenProps {
   onBack: () => void;
@@ -168,26 +177,29 @@ export const ProjectInquiryScreen: React.FC<ProjectInquiryScreenProps> = ({
           <label className="block text-[11px] font-bold text-stone-700 mb-1">
             Project Type *
           </label>
-          <div className="relative">
-            <select
-              value={formData.projectType}
-              onChange={(e) => handleChange('projectType', e.target.value)}
-              className={`w-full bg-white border rounded-xl px-3.5 py-2.5 text-xs text-stone-800 outline-none appearance-none transition-colors shadow-xs ${
-                errors.projectType ? 'border-red-400' : 'border-[#ECE4D8] focus:border-[#E58B1E]'
-              }`}
+          <Select
+            value={formData.projectType}
+            onValueChange={(val) => handleChange('projectType', val)}
+          >
+            <SelectTrigger
+              className={errors.projectType ? 'border-red-400 ring-1 ring-red-400' : ''}
             >
-              <option value="">Select project type...</option>
-              <option value="Mixed-Use">Mixed-Use Urban</option>
-              <option value="Office">Office & Workplace</option>
-              <option value="High-Rise">High-Rise Architecture</option>
-              <option value="Hospitality">Hotels & Hospitality</option>
-              <option value="Urban Design">Urban Design & Placemaking</option>
-              <option value="Masterplanning">Masterplanning & Feasibility</option>
-              <option value="Residential">Residential</option>
-              <option value="Other">Other Architectural Inquiry</option>
-            </select>
-            <ChevronDown className="w-4 h-4 text-stone-400 absolute right-3 top-3 pointer-events-none" />
-          </div>
+              <SelectValue placeholder="Select project type..." />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel>Architectural Typologies</SelectLabel>
+                <SelectItem value="Mixed-Use">Mixed-Use Urban</SelectItem>
+                <SelectItem value="Office">Office & Workplace</SelectItem>
+                <SelectItem value="High-Rise">High-Rise Architecture</SelectItem>
+                <SelectItem value="Hospitality">Hotels & Hospitality</SelectItem>
+                <SelectItem value="Urban Design">Urban Design & Placemaking</SelectItem>
+                <SelectItem value="Masterplanning">Masterplanning & Feasibility</SelectItem>
+                <SelectItem value="Residential">Residential</SelectItem>
+                <SelectItem value="Other">Other Architectural Inquiry</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
           {errors.projectType && (
             <p className="text-[10px] text-red-500 mt-1">{errors.projectType}</p>
           )}

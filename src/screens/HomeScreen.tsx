@@ -30,11 +30,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <div className="px-5 pt-4 flex items-center justify-between">
         <div>
           <h2 className="font-serif text-lg font-bold text-[#24211E]">
-            {ARCHITECT.title}
+            {ARCHITECT.name}
           </h2>
-          <p className="text-xs text-stone-500 font-medium">
-            {ARCHITECT.locations}
-          </p>
         </div>
         <button
           onClick={() => onNavigate('about')}
@@ -66,7 +63,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           className="relative h-48 rounded-2xl overflow-hidden shadow-md border border-[#E8DFC9] cursor-pointer group"
         >
           <img
-            src="/images/rocky-mountain-power.jpg"
+            src="/images/mountain-resort.jpg"
             alt="Explore Portfolio"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           />

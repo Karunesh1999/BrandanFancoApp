@@ -1,6 +1,15 @@
 import React, { useState, useMemo } from 'react';
-import { Search, Heart, X, MapPin } from 'lucide-react';
+import { Search, Heart, X, MapPin, ChevronDown } from 'lucide-react';
 import { Project } from '../types';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../components/ui/dropdown-menu';
 
 interface SearchProjectsScreenProps {
   projects: Project[];
@@ -119,25 +128,32 @@ export const SearchProjectsScreen: React.FC<SearchProjectsScreenProps> = ({
         <span className="font-medium text-stone-700">
           {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
         </span>
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={() =>
-              setLocationFilter((prev) =>
-                prev === 'All' ? 'UT' : prev === 'UT' ? 'WA' : 'All'
-              )
-            }
-            className="flex items-center gap-1 hover:text-stone-800 font-medium"
-          >
-            <MapPin className="w-3 h-3 text-[#E58B1E]" />
-            <span>
-              {locationFilter === 'All'
-                ? 'All Locations'
-                : locationFilter === 'UT'
-                ? 'Utah (UT)'
-                : 'Washington (WA)'}
-            </span>
-          </button>
-        </div>
+        
+        {/* Shadcn DropdownMenu for Location */}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#ECE4D8] text-xs font-semibold text-stone-700 hover:bg-[#F5EFE6] transition-colors shadow-2xs outline-none">
+              <MapPin className="w-3.5 h-3.5 text-[#E58B1E]" />
+              <span>
+                {locationFilter === 'All'
+                  ? 'All Locations'
+                  : locationFilter === 'UT'
+                  ? 'Utah (UT)'
+                  : 'Washington (WA)'}
+              </span>
+              <ChevronDown className="w-3 h-3 text-stone-400" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-48">
+            <DropdownMenuLabel>Filter by Location</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuRadioGroup value={locationFilter} onValueChange={setLocationFilter}>
+              <DropdownMenuRadioItem value="All">All Locations</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="UT">Utah (UT)</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="WA">Washington (WA)</DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       {/* 2-Column Grid */}
