@@ -25,7 +25,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onNext }) => {
   return (
     <div
       onClick={onNext}
-      className="relative flex-1 h-full min-h-full flex flex-col justify-between items-center px-2 py-6 sm:py-8 bg-[#FAF7F2] cursor-pointer select-none"
+      className="relative flex-1 h-[100dvh] max-h-[100dvh] flex flex-col justify-between items-center px-2 py-6 sm:py-8 bg-[#FAF7F2] cursor-pointer select-none overflow-hidden overscroll-none touch-none"
     >
       {/* Background architectural watermark */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#C2671A_1px,transparent_1px)] [background-size:16px_16px]" />

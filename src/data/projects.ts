@@ -503,7 +503,7 @@ export const PROJECTS: Project[] = [
       "sole-apartments"
     ],
     isFeatured: false,
-    isLatest: false
+    isLatest: true
   },
   {
     id: "temple-sinai",

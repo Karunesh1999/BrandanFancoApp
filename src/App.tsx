@@ -90,15 +90,17 @@ export function App() {
       <div
         className={`w-full ${
           currentScreen === 'gallery' || currentScreen === 'onboarding'
-            ? 'h-screen max-h-screen overflow-hidden bg-black'
+            ? 'h-[100dvh] max-h-[100dvh] overflow-hidden overscroll-none touch-none bg-black'
+            : currentScreen === 'splash'
+            ? 'h-[100dvh] max-h-[100dvh] overflow-hidden overscroll-none touch-none bg-[#FAF7F2]'
             : 'min-h-screen bg-[#FAF7F2]'
         } text-[#24211E] flex flex-col justify-between selection:bg-amber-100 selection:text-amber-900 font-sans overflow-x-hidden`}
       >
         {/* Screen Content Viewport */}
         <div
           className={`w-full max-w-lg mx-auto flex-1 flex flex-col mobile-screen-transition ${
-            currentScreen === 'gallery' || currentScreen === 'onboarding'
-              ? 'h-full max-h-full overflow-hidden'
+            currentScreen === 'gallery' || currentScreen === 'onboarding' || currentScreen === 'splash'
+              ? 'h-full max-h-full overflow-hidden overscroll-none touch-none'
               : ''
           }`}
         >

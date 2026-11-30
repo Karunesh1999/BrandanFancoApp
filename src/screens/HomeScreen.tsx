@@ -109,7 +109,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             return (
               <div
                 key={p.id}
-                className="w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-[#ECE4D8] shadow-sm flex flex-col group"
+                onClick={() => onSelectProject(p.id)}
+                className="w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-[#ECE4D8] shadow-sm flex flex-col group cursor-pointer hover:border-[#D8CEBE] transition-all"
               >
                 <div className="relative h-36 overflow-hidden">
                   <img
@@ -200,39 +201,84 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
       </div>
 
-      {/* Latest Projects */}
-      <div className="px-2">
-        <h3 className="font-serif text-base font-bold text-[#24211E] mb-3">
-          Latest Projects
-        </h3>
-        <div className="space-y-2.5">
-          {latest.map((p) => (
-            <div
-              key={p.id}
-              onClick={() => onSelectProject(p.id)}
-              className="bg-white p-3 rounded-2xl border border-[#ECE4D8] flex items-center justify-between cursor-pointer hover:border-[#D8CEBE] transition-colors shadow-xs"
-            >
-              <div className="flex items-center gap-3">
-                <img
-                  src={p.coverImage}
-                  alt={p.title}
-                  className="w-12 h-12 rounded-xl object-cover"
-                />
-                <div>
-                  <span className="text-[10px] text-stone-400 uppercase font-semibold">
-                    {p.category}
-                  </span>
-                  <h4 className="font-serif text-sm font-bold text-stone-800 leading-snug">
-                    {p.title}
-                  </h4>
-                  <p className="text-[11px] text-stone-500">
-                    {p.specs.narrative.split('&')[0]}
-                  </p>
+      {/* Latest Projects Carousel */}
+      <div>
+        <div className="px-2 flex items-center justify-between mb-3">
+          <h3 className="font-serif text-base font-bold text-[#24211E]">
+            Latest Projects
+          </h3>
+          <button
+            onClick={() => {
+              onSelectCategory('All');
+              onNavigate('search');
+            }}
+            className="text-xs text-stone-500 hover:text-[#C2671A] font-medium"
+          >
+            View All
+          </button>
+        </div>
+
+        <div className="flex gap-3 overflow-x-auto px-2 no-scrollbar pb-2">
+          {latest.map((p) => {
+            const isSaved = savedIds.includes(p.id);
+            return (
+              <div
+                key={p.id}
+                onClick={() => onSelectProject(p.id)}
+                className="w-60 flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-[#ECE4D8] shadow-sm flex flex-col group cursor-pointer hover:border-[#D8CEBE] transition-all"
+              >
+                <div className="relative h-36 overflow-hidden">
+                  <img
+                    src={p.coverImage}
+                    alt={p.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleSave(p.id);
+                    }}
+                    className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow flex items-center justify-center hover:scale-110 transition-transform"
+                  >
+                    <Heart
+                      className={`w-4 h-4 ${
+                        isSaved
+                          ? 'fill-[#E58B1E] text-[#E58B1E]'
+                          : 'text-stone-400'
+                      }`}
+                    />
+                  </button>
+                </div>
+                <div className="p-3.5 flex flex-col flex-1 justify-between">
+                  <div>
+                    <span className="text-[10px] font-semibold text-stone-500 uppercase tracking-wider">
+                      {p.category}
+                    </span>
+                    <h4 className="font-serif text-sm font-bold text-[#24211E] mt-0.5 line-clamp-1">
+                      {p.title}
+                    </h4>
+                    <p className="text-[11px] text-stone-500 mt-0.5">
+                      {p.location}
+                    </p>
+                  </div>
+                  <div className="pt-3 mt-2 border-t border-[#F2ECE1] flex items-center justify-between text-[11px]">
+                    <span className="text-stone-600 font-medium">
+                      {p.size}
+                    </span>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectProject(p.id);
+                      }}
+                      className="text-[#C2671A] hover:text-[#9A4E11] font-semibold flex items-center gap-0.5"
+                    >
+                      View Project &gt;
+                    </button>
+                  </div>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-stone-400" />
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
