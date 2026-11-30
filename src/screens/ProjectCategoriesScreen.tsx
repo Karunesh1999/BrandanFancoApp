@@ -14,7 +14,7 @@ export const ProjectCategoriesScreen: React.FC<ProjectCategoriesScreenProps> = (
   return (
     <div className="flex-1 pb-24 space-y-4">
       {/* Top Header */}
-      <div className="px-5 pt-4 flex items-center gap-3">
+      <div className="px-2 pt-3.5 flex items-center gap-3">
         <button
           onClick={onBack}
           className="w-9 h-9 rounded-full bg-white border border-[#ECE4D8] shadow-xs flex items-center justify-center text-stone-700 hover:bg-stone-50 transition-colors"
@@ -32,7 +32,7 @@ export const ProjectCategoriesScreen: React.FC<ProjectCategoriesScreenProps> = (
       </div>
 
       {/* Categories Vertical Cards */}
-      <div className="px-5 space-y-3.5">
+      <div className="px-2 space-y-3">
         {CATEGORIES.map((cat) => (
           <div
             key={cat.id}

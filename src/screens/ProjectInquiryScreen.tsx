@@ -84,7 +84,7 @@ export const ProjectInquiryScreen: React.FC<ProjectInquiryScreenProps> = ({
   return (
     <div className="flex-1 pb-10 space-y-4">
       {/* Top Header */}
-      <div className="px-5 pt-4">
+      <div className="px-2 pt-3.5">
         <div className="flex items-center gap-3 mb-2">
           <button
             onClick={onBack}
@@ -105,7 +105,7 @@ export const ProjectInquiryScreen: React.FC<ProjectInquiryScreenProps> = ({
       </div>
 
       {/* Inquiry Form */}
-      <form onSubmit={handleSubmit} className="px-5 space-y-3.5">
+      <form onSubmit={handleSubmit} className="px-2 space-y-3.5">
         {/* Full Name */}
         <div>
           <label className="block text-[11px] font-bold text-stone-700 mb-1">

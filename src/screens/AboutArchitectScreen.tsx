@@ -16,7 +16,7 @@ export const AboutArchitectScreen: React.FC<AboutArchitectScreenProps> = ({
   return (
     <div className="flex-1 pb-10 space-y-5">
       {/* Top Header */}
-      <div className="px-5 pt-4 flex items-center gap-3">
+      <div className="px-2 pt-3.5 flex items-center gap-3">
         <button
           onClick={onBack}
           className="w-9 h-9 rounded-full bg-white border border-[#ECE4D8] shadow-xs flex items-center justify-center text-stone-700 hover:bg-stone-50"
@@ -29,7 +29,7 @@ export const AboutArchitectScreen: React.FC<AboutArchitectScreenProps> = ({
       </div>
 
       {/* Hero Portrait Card */}
-      <div className="px-5">
+      <div className="px-2">
         <div className="bg-white rounded-3xl overflow-hidden border border-[#ECE4D8] shadow-sm">
           <div className="h-56 w-full overflow-hidden bg-stone-200">
             <img
@@ -53,7 +53,7 @@ export const AboutArchitectScreen: React.FC<AboutArchitectScreenProps> = ({
       </div>
 
       {/* Professional Introduction */}
-      <div className="px-5">
+      <div className="px-2">
         <h3 className="font-serif text-base font-bold text-[#24211E] mb-1.5">
           Professional Introduction
         </h3>
@@ -63,7 +63,7 @@ export const AboutArchitectScreen: React.FC<AboutArchitectScreenProps> = ({
       </div>
 
       {/* Project Experience & Role Badges */}
-      <div className="px-5">
+      <div className="px-2">
         <h3 className="font-serif text-base font-bold text-[#24211E] mb-1.5">
           Project Experience
         </h3>
@@ -83,7 +83,7 @@ export const AboutArchitectScreen: React.FC<AboutArchitectScreenProps> = ({
       </div>
 
       {/* Professional Expertise Card */}
-      <div className="px-5">
+      <div className="px-2">
         <div className="bg-white rounded-2xl p-4 border border-[#ECE4D8] shadow-xs">
           <h3 className="font-serif text-sm font-bold text-[#24211E] mb-1.5">
             Professional Expertise
@@ -95,7 +95,7 @@ export const AboutArchitectScreen: React.FC<AboutArchitectScreenProps> = ({
       </div>
 
       {/* Selected Projects Quick Links */}
-      <div className="px-5">
+      <div className="px-2">
         <h3 className="font-serif text-base font-bold text-[#24211E] mb-2.5">
           Selected Projects
         </h3>
@@ -125,7 +125,7 @@ export const AboutArchitectScreen: React.FC<AboutArchitectScreenProps> = ({
       </div>
 
       {/* CTA Button */}
-      <div className="px-5 pt-2">
+      <div className="px-2 pt-2">
         <button
           onClick={onConnect}
           className="w-full py-3.5 px-6 rounded-2xl bg-[#E58B1E] hover:bg-[#D97706] text-white font-medium text-sm shadow-md shadow-amber-900/15 active:scale-[0.98] transition-all text-center"

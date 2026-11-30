@@ -9,7 +9,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   onGetStarted,
 }) => {
   return (
-    <div className="relative w-full h-full flex-1 flex flex-col justify-end p-6 select-none overflow-hidden bg-stone-900 min-h-full">
+    <div className="relative w-full h-full flex-1 flex flex-col justify-end p-2 select-none overflow-hidden bg-stone-900 min-h-full">
       {/* Fullscreen 4K Architectural Image */}
       <img
         src="/images/rocky-mountain-power.jpg"

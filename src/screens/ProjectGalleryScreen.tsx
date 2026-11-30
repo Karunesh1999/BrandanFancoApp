@@ -30,7 +30,7 @@ export const ProjectGalleryScreen: React.FC<ProjectGalleryScreenProps> = ({
   };
 
   return (
-    <div className="h-full w-full flex-1 flex flex-col justify-between p-4 sm:p-5 bg-[#1E1C1A] text-stone-100 select-none relative z-50 overflow-hidden">
+    <div className="h-full w-full flex-1 flex flex-col justify-between px-2 py-4 sm:py-5 bg-[#1E1C1A] text-stone-100 select-none relative z-50 overflow-hidden">
       {/* Top Header */}
       <div className="flex items-center justify-between flex-shrink-0 pt-1 pb-2">
         <div>

@@ -21,7 +21,7 @@ export const ContactInfoScreen: React.FC<ContactInfoScreenProps> = ({
     <div className="flex-1 pb-8 flex flex-col justify-between">
       <div className="space-y-6">
         {/* Top Header */}
-        <div className="px-5 pt-4">
+        <div className="px-2 pt-3.5">
           <div className="flex items-center gap-3 mb-2">
             <button
               onClick={onBack}
@@ -42,7 +42,7 @@ export const ContactInfoScreen: React.FC<ContactInfoScreenProps> = ({
         </div>
 
         {/* Contact Cards List */}
-        <div className="px-5 space-y-3">
+        <div className="px-2 space-y-3">
           {/* Primary Email */}
           <a
             href={`mailto:${ARCHITECT.contact.primaryEmail}`}
@@ -132,7 +132,7 @@ export const ContactInfoScreen: React.FC<ContactInfoScreenProps> = ({
       </div>
 
       {/* Bottom Action Button */}
-      <div className="px-5 pt-8">
+      <div className="px-2 pt-6">
         <button
           onClick={onStartInquiry}
           className="w-full py-3.5 px-6 rounded-2xl bg-[#E58B1E] hover:bg-[#D97706] text-white font-medium text-sm shadow-md shadow-amber-900/15 active:scale-[0.98] transition-all text-center"

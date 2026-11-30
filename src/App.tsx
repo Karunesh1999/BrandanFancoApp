@@ -198,7 +198,10 @@ export function App() {
               savedIds={savedProjectIds}
               onToggleSave={toggleSave}
               onSelectProject={handleSelectProject}
-              onExplore={() => setCurrentScreen('search')}
+              onExplore={() => {
+                setSelectedCategory('All');
+                setCurrentScreen('search');
+              }}
             />
           )}
 
@@ -213,7 +216,10 @@ export function App() {
           {currentScreen === 'inquiry-success' && (
             <InquirySuccessScreen
               onBackHome={() => setCurrentScreen('home')}
-              onExploreProjects={() => setCurrentScreen('search')}
+              onExploreProjects={() => {
+                setSelectedCategory('All');
+                setCurrentScreen('search');
+              }}
               onRetry={() => setCurrentScreen('inquiry')}
             />
           )}
@@ -223,7 +229,12 @@ export function App() {
         {showBottomNav && (
           <BottomNav
             currentScreen={currentScreen}
-            onNavigate={setCurrentScreen}
+            onNavigate={(screen) => {
+              if (screen === 'search') {
+                setSelectedCategory('All');
+              }
+              setCurrentScreen(screen);
+            }}
             savedCount={savedProjectIds.length}
           />
         )}

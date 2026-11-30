@@ -69,7 +69,7 @@ export const SearchProjectsScreen: React.FC<SearchProjectsScreenProps> = ({
   return (
     <div className="flex-1 pb-24 space-y-4">
       {/* Top Header */}
-      <div className="px-5 pt-4 flex items-center justify-between">
+      <div className="px-2 pt-4 flex items-center justify-between">
         <h1 className="font-serif text-2xl font-bold text-[#24211E]">
           Search Projects
         </h1>
@@ -82,7 +82,7 @@ export const SearchProjectsScreen: React.FC<SearchProjectsScreenProps> = ({
       </div>
 
       {/* Search Input Bar */}
-      <div className="px-5">
+      <div className="px-2">
         <div className="relative flex items-center bg-white rounded-2xl border border-[#ECE4D8] shadow-xs px-3.5 py-2.5">
           <Search className="w-4 h-4 text-stone-400 mr-2 flex-shrink-0" />
           <input
@@ -104,7 +104,7 @@ export const SearchProjectsScreen: React.FC<SearchProjectsScreenProps> = ({
       </div>
 
       {/* Category Pills */}
-      <div className="flex gap-2 overflow-x-auto px-5 no-scrollbar py-0.5">
+      <div className="flex gap-2 overflow-x-auto px-2 no-scrollbar py-0.5">
         {CATEGORY_TABS.map((cat) => {
           const isActive = selectedCategory === cat;
           return (
@@ -124,7 +124,7 @@ export const SearchProjectsScreen: React.FC<SearchProjectsScreenProps> = ({
       </div>
 
       {/* Meta Bar: Count & Location Filter */}
-      <div className="px-5 flex items-center justify-between text-xs text-stone-500">
+      <div className="px-2 flex items-center justify-between text-xs text-stone-500">
         <span className="font-medium text-stone-700">
           {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
         </span>
@@ -157,7 +157,7 @@ export const SearchProjectsScreen: React.FC<SearchProjectsScreenProps> = ({
       </div>
 
       {/* 2-Column Grid */}
-      <div className="px-5 grid grid-cols-2 gap-3.5">
+      <div className="px-2 grid grid-cols-2 gap-2.5">
         {filteredProjects.map((p) => {
           const isSaved = savedIds.includes(p.id);
           return (

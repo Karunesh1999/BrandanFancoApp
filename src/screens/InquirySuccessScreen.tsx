@@ -16,7 +16,7 @@ export const InquirySuccessScreen: React.FC<InquirySuccessScreenProps> = ({
   const [viewState, setViewState] = useState<'success' | 'error'>('success');
 
   return (
-    <div className="flex-1 h-full min-h-full flex flex-col justify-between p-5 sm:p-6 bg-[#FAF7F2]">
+    <div className="flex-1 h-full min-h-full flex flex-col justify-between px-2 py-5 sm:py-6 bg-[#FAF7F2]">
       {/* State Switcher Toggle */}
       <div className="flex justify-center pt-2">
         <div className="bg-[#EBE2D5] p-1 rounded-full flex items-center shadow-inner">

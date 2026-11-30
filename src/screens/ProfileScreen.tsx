@@ -16,7 +16,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   return (
     <div className="flex-1 pb-24 space-y-5">
       {/* Top Header */}
-      <div className="px-5 pt-4 flex items-center justify-between">
+      <div className="px-2 pt-3.5 flex items-center justify-between">
         <span className="text-[10px] font-bold tracking-widest uppercase text-stone-400">
           Studio Profile
         </span>
@@ -29,7 +29,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       </div>
 
       {/* Architect Profile Summary Card */}
-      <div className="px-5">
+      <div className="px-2">
         <div className="bg-white rounded-3xl p-4 border border-[#ECE4D8] shadow-xs flex items-center gap-4">
           <div className="w-16 h-16 rounded-2xl overflow-hidden bg-stone-200 flex-shrink-0">
             <img
@@ -53,7 +53,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       </div>
 
       {/* Design Philosophy */}
-      <div className="px-5">
+      <div className="px-2">
         <h3 className="font-serif text-base font-bold text-[#24211E] mb-1.5">
           Design Philosophy
         </h3>
@@ -63,7 +63,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       </div>
 
       {/* Core Expertise Tags */}
-      <div className="px-5">
+      <div className="px-2">
         <h3 className="font-serif text-base font-bold text-[#24211E] mb-2">
           Core Expertise
         </h3>
@@ -80,7 +80,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       </div>
 
       {/* Selected Works */}
-      <div className="px-5">
+      <div className="px-2">
         <h3 className="font-serif text-base font-bold text-[#24211E] mb-2.5">
           Selected Works
         </h3>
@@ -118,7 +118,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       </div>
 
       {/* Action Buttons */}
-      <div className="px-5 space-y-2.5 pt-2">
+      <div className="px-2 space-y-2.5 pt-2">
         <button
           onClick={onContactInfo}
           className="w-full py-3.5 px-6 rounded-2xl bg-[#E58B1E] hover:bg-[#D97706] text-white font-medium text-sm shadow-md shadow-amber-900/15 active:scale-[0.98] transition-all text-center"

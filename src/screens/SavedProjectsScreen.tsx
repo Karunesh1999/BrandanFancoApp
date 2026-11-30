@@ -22,7 +22,7 @@ export const SavedProjectsScreen: React.FC<SavedProjectsScreenProps> = ({
   return (
     <div className="flex-1 pb-24 space-y-4">
       {/* Top Header */}
-      <div className="px-5 pt-4">
+      <div className="px-2 pt-3.5">
         <h1 className="font-serif text-2xl font-bold text-[#24211E]">
           Saved Projects
         </h1>
@@ -35,7 +35,7 @@ export const SavedProjectsScreen: React.FC<SavedProjectsScreenProps> = ({
       </div>
 
       {/* Saved Projects List */}
-      <div className="px-5 space-y-4">
+      <div className="px-2 space-y-3">
         {savedProjects.map((p) => (
           <div
             key={p.id}

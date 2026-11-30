@@ -27,9 +27,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   return (
     <div className="flex-1 pb-24 space-y-6">
       {/* Top Header */}
-      <div className="px-5 pt-4 flex items-center justify-between">
+      <div className="px-2 pt-3 pb-2.5 flex items-center justify-between border-b border-[#E8DFD3]">
         <div>
-          <h2 className="font-serif text-lg font-bold text-[#24211E]">
+          <h2 className="font-serif text-lg font-bold text-[#24211E] tracking-tight">
             {ARCHITECT.name}
           </h2>
         </div>
@@ -47,7 +47,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       </div>
 
       {/* Hero Motto */}
-      <div className="px-5">
+      <div className="px-2">
         <h1 className="font-serif text-2xl font-bold text-[#24211E] tracking-tight">
           {ARCHITECT.tagline}
         </h1>
@@ -57,9 +57,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       </div>
 
       {/* Featured Studio Work Hero Banner */}
-      <div className="px-5">
+      <div className="px-2">
         <div
-          onClick={() => onNavigate('search')}
+          onClick={() => {
+            onSelectCategory('All');
+            onNavigate('search');
+          }}
           className="relative h-48 rounded-2xl overflow-hidden shadow-md border border-[#E8DFC9] cursor-pointer group"
         >
           <img
@@ -85,19 +88,22 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
       {/* Featured Projects Carousel */}
       <div>
-        <div className="px-5 flex items-center justify-between mb-3">
+        <div className="px-2 flex items-center justify-between mb-3">
           <h3 className="font-serif text-base font-bold text-[#24211E]">
             Featured Projects
           </h3>
           <button
-            onClick={() => onNavigate('search')}
+            onClick={() => {
+              onSelectCategory('All');
+              onNavigate('search');
+            }}
             className="text-xs text-stone-500 hover:text-[#C2671A] font-medium"
           >
             View All
           </button>
         </div>
 
-        <div className="flex gap-4 overflow-x-auto px-5 no-scrollbar pb-2">
+        <div className="flex gap-3 overflow-x-auto px-2 no-scrollbar pb-2">
           {featured.map((p) => {
             const isSaved = savedIds.includes(p.id);
             return (
@@ -158,7 +164,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       </div>
 
       {/* Explore by Category */}
-      <div className="px-5">
+      <div className="px-2">
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-serif text-base font-bold text-[#24211E]">
             Explore by Category
@@ -195,7 +201,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       </div>
 
       {/* Latest Projects */}
-      <div className="px-5">
+      <div className="px-2">
         <h3 className="font-serif text-base font-bold text-[#24211E] mb-3">
           Latest Projects
         </h3>
@@ -231,7 +237,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       </div>
 
       {/* About The Studio Card */}
-      <div className="px-5">
+      <div className="px-2">
         <div className="bg-[#F5EFE6] rounded-2xl p-5 border border-[#E5DACB]">
           <span className="text-[10px] uppercase tracking-wider text-[#A15816] font-bold">
             About the Studio

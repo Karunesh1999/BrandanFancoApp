@@ -70,7 +70,7 @@ export const ProjectDetailsScreen: React.FC<ProjectDetailsScreenProps> = ({
       </div>
 
       {/* Main Content Body */}
-      <div className="px-5 pt-4 space-y-5">
+      <div className="px-2 pt-3.5 space-y-4">
         {/* Title & Location */}
         <div>
           <span className="text-[10px] font-bold uppercase tracking-widest text-stone-500">
@@ -202,7 +202,7 @@ export const ProjectDetailsScreen: React.FC<ProjectDetailsScreenProps> = ({
       </div>
 
       {/* Sticky Bottom Inquiry CTA */}
-      <div className="fixed bottom-0 left-0 right-0 w-full max-w-lg mx-auto p-4 bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2] to-transparent z-30">
+      <div className="fixed bottom-0 left-0 right-0 w-full max-w-lg mx-auto px-2 py-3 bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2] to-transparent z-30">
         <button
           onClick={() => onStartInquiry(project.title)}
           className="w-full py-3.5 px-6 rounded-2xl bg-[#E58B1E] hover:bg-[#D97706] text-white font-medium text-sm shadow-lg shadow-amber-900/20 active:scale-[0.98] transition-all text-center"
