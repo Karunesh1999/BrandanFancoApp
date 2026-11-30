@@ -66,7 +66,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           className="relative h-48 rounded-2xl overflow-hidden shadow-md border border-[#E8DFC9] cursor-pointer group"
         >
           <img
-            src="/images/mountain-resort.jpg"
+            src="/images/projects/mountain-resort-village/image_1.jpg"
             alt="Explore Portfolio"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           />
