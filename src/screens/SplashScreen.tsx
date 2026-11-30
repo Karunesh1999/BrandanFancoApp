@@ -30,9 +30,6 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onNext }) => {
       {/* Background architectural watermark */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#C2671A_1px,transparent_1px)] [background-size:16px_16px]" />
 
-      {/* Top subtle bar */}
-      <div className="w-16 h-1 bg-[#E2D8C9] rounded-full mt-6" />
-
       {/* Center Brand Identity */}
       <div className="flex flex-col items-center text-center my-auto z-10 max-w-xs animate-fade-in">
         {/* Monogram Badge */}

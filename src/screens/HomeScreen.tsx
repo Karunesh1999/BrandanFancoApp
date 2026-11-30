@@ -179,25 +179,38 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => {
-                onSelectCategory(cat.id);
-                onNavigate('search');
-              }}
-              className="bg-white hover:bg-stone-50 p-2 rounded-xl border border-[#ECE4D8] flex items-center gap-2.5 text-left transition-all shadow-xs"
-            >
-              <img
-                src={cat.image}
-                alt={cat.name}
-                className="w-10 h-10 rounded-lg object-cover flex-shrink-0"
-              />
-              <span className="text-xs font-semibold text-stone-800 line-clamp-1">
-                {cat.name.replace(' Architecture', '').replace(' Developments', '')}
-              </span>
-            </button>
-          ))}
+          {CATEGORIES.map((cat) => {
+            const shortName = cat.name
+              .replace(' Architecture', '')
+              .replace(' Developments', '');
+            return (
+              <button
+                key={cat.id}
+                onClick={() => {
+                  onSelectCategory(cat.id);
+                  onNavigate('search');
+                }}
+                className="relative h-28 rounded-2xl overflow-hidden shadow-sm border border-[#ECE4D8] flex flex-col justify-end text-left group cursor-pointer active:scale-[0.98] transition-all"
+              >
+                {/* Full Card 4K Architectural Image */}
+                <img
+                  src={cat.image}
+                  alt={cat.name}
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+
+                {/* Dark Vignette / Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+
+                {/* Content at Bottom-Left */}
+                <div className="relative z-10 p-3 flex flex-col items-start">
+                  <h4 className="font-sans text-sm font-bold text-white tracking-tight leading-snug drop-shadow-xs">
+                    {shortName}
+                  </h4>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
