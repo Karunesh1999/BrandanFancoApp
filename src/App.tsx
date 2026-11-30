@@ -36,7 +36,7 @@ const SCREENS_LIST: { id: ScreenId; num: string; label: string }[] = [
 ];
 
 export function App() {
-  const [currentScreen, setCurrentScreen] = useState<ScreenId>('home');
+  const [currentScreen, setCurrentScreen] = useState<ScreenId>('splash');
   const [selectedProjectId, setSelectedProjectId] = useState<string>('rmp-hq');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [galleryIndex, setGalleryIndex] = useState<number>(0);
